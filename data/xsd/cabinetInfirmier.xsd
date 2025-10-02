@@ -6,7 +6,26 @@
            elementFormDefault="qualified">
 
     <!-- Élément racine -->
-    <xs:element name="cabinet" type="ci:Cabinet"/>
+    <xs:element name="cabinet" type="ci:Cabinet">
+
+        <!-- Clé unique pour les IDs des infirmiers -->
+        <xs:unique name="UniqueInfirmierID">
+            <xs:selector xpath="ci:infirmiers"/>
+            <xs:field xpath="ci:id"/>
+        </xs:unique>
+
+        <!-- Vérifie que chaque intervenant référencé dans les visites existe -->
+        <xs:keyref name="ValidIntervenant" refer="UniqueInfirmierID">
+            <xs:selector xpath="ci:patients/ci:visites"/>
+            <xs:field xpath="ci:intervenant"/>
+        </xs:keyref>
+
+    </xs:element>
+
+
+    <!-- IDs unique pour chaque infirmier -->
+    
+    
 
     <!-- Types complexes -->
     <!-- un cabinet a nom 
