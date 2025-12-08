@@ -11,7 +11,7 @@
 
     <!-- Élément racine patient -->
     <element name="patient" type="pat:Patient"/>
-
+    
     <!-- Type complexe Patient -->
     <complexType name="Patient">
         <sequence>

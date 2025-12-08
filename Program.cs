@@ -113,6 +113,24 @@ class Program
         Console.WriteLine();
         // Compter tous les actes différents
         cabinet.CompterActes(cabinetFile);
+        
+        Console.WriteLine();
+        Console.WriteLine("--- Sérialisation ---");
+        
+        //------------------------------------- la partie serialisation ----------------------------------------------------------------------------------
+
+        CabinetSerializable cab = Serializer.LoadCabinet("data/xml/cabinet.xml");
+        Console.WriteLine("Cabinet chargé : " + cab.Nom);
+        Console.WriteLine("Nombre de patients : " + cab.Patients.Count);
+
+         // Modif test
+        cab.Nom = "Cabinet MIAGE 2025";
+
+        // Sauvegarde
+        Serializer.SaveCabinet(cab, "data/xml/cabinet_serialized.xml");
+
+        Console.WriteLine("Fichier sérialisé : cabinet_serialized.xml");
+
 
         Console.WriteLine();
         Console.WriteLine("Programme terminé");
