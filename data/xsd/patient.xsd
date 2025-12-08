@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        targetNamespace="http://www.univ-grenoble-alpes.fr/l3miage/patient"
+        xmlns:pat="http://www.univ-grenoble-alpes.fr/l3miage/patient"
+        xmlns:cab="http://www.univ-grenoble-alpes.fr/l3miage/medical"
+        elementFormDefault="qualified">
+
+    <!-- Import du schéma cabinet pour réutiliser les types -->
+    <import namespace="http://www.univ-grenoble-alpes.fr/l3miage/medical"
+            schemaLocation="cabinet.xsd"/>
+
+    <!-- Élément racine patient -->
+    <element name="patient" type="pat:Patient"/>
+
+    <!-- Type complexe Patient -->
+    <complexType name="Patient">
+        <sequence>
+            <!-- Réutilisation des types de cabinet.xsd -->
+            <element name="nom" type="cab:Dénomination"/>
+            <element name="prenom" type="cab:Dénomination"/>
+            <element name="sexe" type="cab:Sexe"/>
+            <element name="naissance" type="date"/>
+            <element name="numeroSS" type="cab:NumeroSecuriteSociale"/>
+            <element name="adresse" type="pat:AdresseSimplifiee"/>
+            <element name="visite" type="pat:Visite" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <!-- Type Adresse simplifiée (sans étage et numéro) -->
+    <complexType name="AdresseSimplifiee">
+        <sequence>
+            <element name="rue" type="string"/>
+            <element name="codePostal" type="cab:CodePostal"/>
+            <element name="ville" type="cab:Dénomination"/>
+        </sequence>
+    </complexType>
+
+    <!-- Type Visite -->
+    <complexType name="Visite">
+        <sequence>
+            <element name="intervenant" type="pat:Intervenant"/>
+            <element name="acte" type="string" maxOccurs="unbounded"/>
+        </sequence>
+        <attribute name="date" type="date" use="required"/>
+    </complexType>
+
+    <!-- Type Intervenant (réutilise les types de cabinet) -->
+    <complexType name="Intervenant">
+        <sequence>
+            <element name="nom" type="cab:Dénomination"/>
+            <element name="prenom" type="cab:Dénomination"/>
+        </sequence>
+    </complexType>
+
+</schema>

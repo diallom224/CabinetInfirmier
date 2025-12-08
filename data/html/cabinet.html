@@ -1,0 +1,90 @@
+<html xmlns:act="http://www.univ-grenoble-alpes.fr/l3miage/actes" xmlns:ci="http://www.univ-grenoble-alpes.fr/l3miage/medical">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Page Infirmiere</title>
+        <link rel="stylesheet" type="text/css" href="../../data/css/infirmierPage.css">
+        <script type="text/javascript" src="../../data/js/buttonScript.js"> </script>
+    </head>
+    <body>
+        <h1>Bonjour Fr&eacute;chie</h1>
+        <p>Aujourd'hui, vous avez 3 patient(s).</p>
+        <div class="patient">
+            <h2>Kapo&euml;tla</h2>
+            <div class="adresse">
+                <p>
+                    <b>Adresse : </b>25 Rue des Martyrs,
+                    38042 Grenoble
+                </p>
+            </div>
+            <div class="soins">
+                <h3>Soins &agrave; effectuer :</h3>
+                <ul>
+                    <li>
+                        <strong>111 - </strong>
+            Injection d'un ou plusieurs allerg&egrave;nes, poursuivant un traitement
+            d'hyposensibilisation sp&eacute;cifique, selon le protocole &eacute;crit, y compris la
+            surveillance, la tenue du dossier de soins, la transmission des informations 
+            au m&eacute;decin prescripteur.
+        
+                    </li>
+                </ul>
+            </div>
+            <button class="bouton-facture" onclick="openFacture('Xavier','Kapo&euml;tla','111')">
+                Facture
+            </button>
+        </div>
+        <div class="patient">
+            <h2>Al&eacute;cole</h2>
+            <div class="adresse">
+                <p>
+                    <b>Adresse : </b>
+                        &Eacute;tage 6,
+                    50 avenue F&eacute;lix Viallet,
+                    38031 Grenoble
+                </p>
+            </div>
+            <div class="soins">
+                <h3>Soins &agrave; effectuer :</h3>
+                <ul>
+                    <li>
+                        <strong>109 - </strong>
+            Injection sous-cutan&eacute;e.
+        
+                    </li>
+                </ul>
+            </div>
+            <button class="bouton-facture" onclick="openFacture('Yvon','Al&eacute;cole','109')">
+                Facture
+            </button>
+        </div>
+        <div class="patient">
+            <h2>Pourferlav&eacute;sel</h2>
+            <div class="adresse">
+                <p>
+                    <b>Adresse : </b> Les morets,
+                    38112 M&eacute;audre
+                </p>
+            </div>
+            <div class="soins">
+                <h3>Soins &agrave; effectuer :</h3>
+                <ul>
+                    <li>
+                        <strong>203 - </strong>
+            Ablation de fils ou d'agrafes, plus de dix, y compris le pansement 
+            &eacute;ventuel.
+        
+                    </li>
+                    <li>
+                        <strong>403 - </strong>
+            S&eacute;ance hebdomadaire de surveillance clinique infirmi&egrave;re et de pr&eacute;vention 
+            par s&eacute;ance d'une demi-heure.
+        
+                    </li>
+                </ul>
+            </div>
+            <button class="bouton-facture" onclick="openFacture('Vladimir','Pourferlav&eacute;sel','203')">
+                Facture
+            </button>
+        </div>
+    </body>
+</html>

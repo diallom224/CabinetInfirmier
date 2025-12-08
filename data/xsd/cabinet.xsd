@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<schema version="1.0"
+        xmlns="http://www.w3.org/2001/XMLSchema"
+        xmlns:ci="http://www.univ-grenoble-alpes.fr/l3miage/medical"
+        targetNamespace="http://www.univ-grenoble-alpes.fr/l3miage/medical"
+        elementFormDefault="qualified">
+
+
+    <!-- Élément racine -->
+    <element name="cabinet" type="ci:Cabinet">
+        <key name="InfirmierIDKey">
+            <selector xpath="ci:infirmiers/ci:infirmier"/>
+            <field xpath="@id"/>
+        </key>
+
+        <keyref name="VisiteIntervenantRef" refer="ci:InfirmierIDKey">
+            <selector xpath="ci:patients/ci:patient/ci:visites"/>
+            <field xpath="@intervenant"/>
+        </keyref>
+
+    </element>
+
+    <!-- Types complexes -->
+    <complexType name="Cabinet">
+        <sequence>
+            <element name="nom" type="string"/>
+            <element name="adresse" type="ci:Adresse"/>
+            <element name="infirmiers" type="ci:ListeInfirmiers"/>
+            <element name="patients" type="ci:ListePatients"/>
+        </sequence>
+    </complexType>
+
+    <!-- Liste des Infirmiers -->
+    <complexType name="ListeInfirmiers">
+        <sequence>
+            <element name="infirmier" type="ci:Infirmier" minOccurs="1" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <!-- Liste des Patients -->
+    <complexType name="ListePatients">
+        <sequence>
+            <element name="patient" type="ci:Patient" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="Adresse">
+        <sequence>
+            <element name="etage" type="ci:Etage" minOccurs="0"/>
+            <element name="numero" type="ci:Numérotation" minOccurs="0"/>
+            <element name="rue" type="string"/>
+            <element name="codePostal" type="ci:CodePostal"/>
+            <element name="ville" type="ci:Dénomination"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="Infirmier">
+        <sequence>
+            <element name="nom" type="ci:Dénomination"/>
+            <element name="prenom" type="ci:Dénomination"/>
+            <element name="photo" type="string" minOccurs="1"/>
+        </sequence>
+        <attribute name="id" type="ci:IDInfirmier"/>
+    </complexType>
+
+    <complexType name="Patient">
+        <sequence>
+            <element name="nom" type="ci:Dénomination"/>
+            <element name="prenom" type="ci:Dénomination"/>
+            <element name="sexe" type="ci:Sexe"/>
+            <element name="naissance" type="date"/>
+            <element name="numeroSS" type="ci:NumeroSecuriteSociale"/>
+            <element name="adresse" type="ci:Adresse"/>
+            <element name="visites" type="ci:Visite" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="Visite">
+        <sequence>
+            <element name="actes" type="ci:Acte" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+        <attribute name="date" type="date" />
+        <attribute name="intervenant" type="ci:IDInfirmier" />
+    </complexType>
+
+    <complexType name="Acte">
+        <attribute name="id" type="string" />
+    </complexType>
+
+    <simpleType name="IDInfirmier">
+        <restriction base="string">
+            <pattern value="|[0-9]{3}"/>
+        </restriction>
+    </simpleType>
+
+    <!-- numero social -->
+    <simpleType name="NumeroSecuriteSociale">
+        <restriction base="string">
+            <pattern value="[1-2][0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[1-8][0-9]|9[0-5]|97[1-8]|98[6-9])[0-9]{3}[0-9]{3}[0-9]{2}"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="CodePostal">
+        <restriction base="string">
+            <pattern value="[0-9]{5}"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="Etage">
+        <restriction base="string">
+            <pattern value="|[0-9]{1,2}"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="Numérotation">
+        <restriction base="integer">
+            <minInclusive value="0"/>
+            <maxInclusive value="999"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="Dénomination">
+        <restriction base="string">
+            <pattern value="[A-Za-zÀ-ÿ\-\s']+"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="Sexe">
+        <restriction base="string">
+            <enumeration value="M"/>
+            <enumeration value="F"/>
+        </restriction>
+    </simpleType>
+
+</schema>

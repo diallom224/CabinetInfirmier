@@ -1,0 +1,53 @@
+/*  la page */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+/* Titre principal */
+h1 {
+    font-size: 22px;
+}
+
+
+.patient {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 15px 0;
+}
+
+
+.patient h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+
+.adresse {
+    font-style: italic;
+    margin-top: 5px;
+}
+
+
+.soins h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.soins ul {
+    padding-left: 20px; /* décalage de la liste */
+}
+
+/* Bouton la facture */
+.bouton-facture {
+    background-color: #4a90e2; 
+    color: white;               /* texte en blanc */
+    padding: 6px 10px;          /* espace autour du texte */
+    border: none;               /* pas de bordure */
+    cursor: pointer;            /* pointeur main */
+    margin-top: 10px;           /* espace au-dessus */
+}
+
+.bouton-facture:hover {
+    background-color: #3b7ac0;  
+}

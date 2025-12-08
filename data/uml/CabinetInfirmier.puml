@@ -1,0 +1,127 @@
+@startuml Cabinet_Infirmier
+
+package "http://wwwuniv-grenoble-alpesfr/l3miage/medical" {
+
+    class Cabinet {
+        - nom : string
+        - adresse : Adresse
+        - infirmiers : ListeInfirmiers
+        - patients : ListePatients
+    }
+    
+    class ListeInfirmiers {
+        - infirmier : Infirmier
+    }
+
+    class Infirmier {
+        - nom : Dénomination
+        - prenom : Dénomination
+        - photo : string
+        + id : IDInfirmier 
+    }
+    
+    class ListePatients {
+        - patient : Patient
+    }
+
+    class Patient {
+        - nom : Dénomination
+        - prenom : Dénomination
+        - sexe : Sexe
+        - naissance : date
+        - numeroSS : NumeroSecuriteSociale
+        - adresse : Adresse
+        - visites : Visite
+    }
+
+    class Adresse {
+        - etage : Etage 
+        - numero : Numérotation 
+        - rue : string
+        - codePostal : CodePostal
+        - ville : Dénomination
+    }
+
+    class Visite {
+        + date : date 
+        + intervenant : string 
+        - actes : Acte
+    }
+
+    class Acte {
+        + id : string 
+    }
+
+    ' Restrictions
+    class NumeroSecuriteSociale {
+        + pattern: [1-2][0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[1-8][0-9]|9[0-5]|97[1-8]|98[6-9])[0-9]{3}[0-9]{3}[0-9]{2}
+    }
+
+    class CodePostal {
+        + pattern: [0-9]{5}
+    }
+    
+    class Etage {
+        + pattern: |[0-9]{1,2}
+    }
+        
+    class Numérotation {
+        + min: 0
+        + max: 999
+    }
+    
+    class Dénomination {
+        + pattern: [A-Za-zÀ-ÿ\-\s']+
+    }
+
+    enum Sexe <<enumeration>> {
+        M
+        F
+    }
+    
+    class IDInfirmier {
+        + pattern: |[0-9]{3}
+    }
+
+    ' Relations
+    Cabinet "1" *-- "1" Adresse : "adresse"
+    Cabinet "1" *-- "1" ListeInfirmiers : "infirmiers"
+    ListeInfirmiers "1" *-- "1..*" Infirmier : "infirmier"
+    Cabinet "1" *-- "1" ListePatients : "patients"
+    ListePatients "1" *-- "0..*" Patient : "patient"
+    Patient "1" *-- "1" Adresse : "adresse"
+    Patient "1" *-- "1" NumeroSecuriteSociale : "numeroSS"
+    Patient "1" *-- "0..*" Visite : "visites"
+    Patient "1" *-- "1" Sexe : "sexe"
+    Visite "1" *-- "1..*" Acte : "actes"
+    Visite "0..*" -- "1" Infirmier : "intervenant"
+    Adresse "1" *-- "1" CodePostal : "codePostal"
+    Infirmier "1" *-- "1" IDInfirmier : "id"
+
+    note right of Acte
+        Référence aux codes NGAP
+        id est un attribut
+    end note
+
+    note right of Infirmier
+        id est un attribut (pas un élément)
+        Pattern: |[0-9]{3}
+        (vide ou 3 chiffres)
+    end note
+
+    note bottom of Visite
+        L'intervenant (élément) doit correspondre
+        à un attribut @id d'infirmier existant.
+        date et intervenant sont des éléments.
+    end note
+
+    note top of Cabinet
+        <<racine>> cabinet
+        Structure avec conteneurs:
+        - infirmiers/infirmier
+        - patients/patient
+    end note
+
+}
+
+@enduml

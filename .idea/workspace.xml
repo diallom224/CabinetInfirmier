@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="4970ac5d-65d0-4aa0-b932-8260eb167774" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Cabinet Infirmier/.idea/indexLayout.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Cabinet Infirmier/.idea/indexLayout.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Cabinet Infirmier/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Cabinet Infirmier/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cabinet Infirmier.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Cabinet Infirmier.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cabinet Infirmier.sln" beforeDir="false" afterPath="$PROJECT_DIR$/Cabinet Infirmier.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/uml/Capture plantuml cabinet.PNG" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/uml/UML Cabinet Infirmier.puml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/xml/actes.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/xml/cabinet.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/xsd/actes.xsd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/xsd/cabinet.xsd" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 3
+}]]></component>
+  <component name="ProjectId" id="36QyZzFH4QKg3zFfvWqKLu0dJJW" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "XSLT.cabinet.xsl.executor": "Run",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="cabinet.xsl" type="XSLT" factoryName="XSLT">
+      <option name="myOutputFile" value="C:\Users\donat\OneDrive\Bureau\data\mes cours\UGA\L3\S5\FD XML\TP projet\Cabinet Infirmier_etape_js1\Cabinet Infirmier\src\data\html" />
+      <option name="myOpenOutputFile" value="false" />
+      <option name="myOpenInBrowser" value="false" />
+      <option name="mySmartErrorHandling" value="true" />
+      <option name="myRunnerPort" value="34873" />
+      <option name="myVmArguments" value="" />
+      <option name="myWorkingDirectory" value="" />
+      <option name="myModule" />
+      <option name="myJdk" />
+      <XsltFile url="file://$PROJECT_DIR$/src/data/xslt/cabinet.xsl" />
+      <XmlFile url="file://$PROJECT_DIR$/src/data/xml/cabinet.xml" />
+      <parameters>
+        <param name="destinedId" />
+      </parameters>
+      <OutputType value="CONSOLE" save-to-file="true" />
+      <FileType name="HTML" />
+      <JdkChoice value="FROM_MODULE" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="4970ac5d-65d0-4aa0-b932-8260eb167774" name="Changes" comment="" />
+      <created>1764953149311</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764953149311</updated>
+      <workItem from="1764953152256" duration="812000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

@@ -1,0 +1,82 @@
+﻿<html xmlns:ci="http://www.univ-grenoble-alpes.fr/l3miage/medical" xmlns:act="http://www.univ-grenoble-alpes.fr/l3miage/actes">
+  <head>
+    <title>Page Infirmiere</title>
+    <link rel="stylesheet" type="text/css" href="../../data/css/infirmierPage.css" />
+    <script type="text/javascript" src="../../data/js/buttonScript.js"> </script>
+  </head>
+  <body>
+    <h1>Bonjour Fréchie</h1>
+    <p>Aujourd'hui, vous avez 3 patient(s).</p>
+    <div class="patient">
+      <h2>Kapoëtla</h2>
+      <div class="adresse">
+        <p>
+          <b>Adresse : </b>25 Rue des Martyrs,
+                    38042 Grenoble</p>
+      </div>
+      <div class="soins">
+        <h3>Soins à effectuer :</h3>
+        <ul>
+          <li>
+            <strong>111 - </strong>
+            Injection d'un ou plusieurs allergènes, poursuivant un traitement
+            d'hyposensibilisation spécifique, selon le protocole écrit, y compris la
+            surveillance, la tenue du dossier de soins, la transmission des informations 
+            au médecin prescripteur.
+        </li>
+        </ul>
+      </div>
+      <button class="bouton-facture" onclick="openFacture('Xavier','Kapoëtla','111')">
+                Facture
+            </button>
+    </div>
+    <div class="patient">
+      <h2>Alécole</h2>
+      <div class="adresse">
+        <p>
+          <b>Adresse : </b>
+                        Étage 6,
+                    50 avenue Félix Viallet,
+                    38031 Grenoble</p>
+      </div>
+      <div class="soins">
+        <h3>Soins à effectuer :</h3>
+        <ul>
+          <li>
+            <strong>109 - </strong>
+            Injection sous-cutanée.
+        </li>
+        </ul>
+      </div>
+      <button class="bouton-facture" onclick="openFacture('Yvon','Alécole','109')">
+                Facture
+            </button>
+    </div>
+    <div class="patient">
+      <h2>Pourferlavésel</h2>
+      <div class="adresse">
+        <p>
+          <b>Adresse : </b> Les morets,
+                    38112 Méaudre</p>
+      </div>
+      <div class="soins">
+        <h3>Soins à effectuer :</h3>
+        <ul>
+          <li>
+            <strong>203 - </strong>
+            Ablation de fils ou d'agrafes, plus de dix, y compris le pansement 
+            éventuel.
+        </li>
+          <li>
+            <strong>403 - </strong>
+            Séance hebdomadaire de surveillance clinique infirmière et de prévention 
+            par séance d'une demi-heure.
+        </li>
+        </ul>
+      </div>
+      <button class="bouton-facture" onclick="openFacture('Vladimir','Pourferlavésel','203')">
+                Facture
+            </button>
+    </div>
+  </body>
+</html>

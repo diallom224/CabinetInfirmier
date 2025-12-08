@@ -1,0 +1,32 @@
+﻿<patient xmlns:ci="http://www.univ-grenoble-alpes.fr/l3miage/medical" xmlns:act="http://www.univ-grenoble-alpes.fr/l3miage/actes">
+  <nom>Pourferlavésel</nom>
+  <prenom>Vladimir</prenom>
+  <sexe>M</sexe>
+  <naissance>1942-12-30</naissance>
+  <numeroSS>198082205545842</numeroSS>
+  <adresse>
+    <rue>Les morets</rue>
+    <codePostal>38112</codePostal>
+    <ville>Méaudre</ville>
+  </adresse>
+  <visite date="2017-12-11">
+    <intervenant>
+      <nom>Fréchie</nom>
+      <prenom>Sarah</prenom>
+    </intervenant>
+    <acte>
+            Ablation de fils ou d'agrafes, plus de dix, y compris le pansement 
+            éventuel.
+        </acte>
+  </visite>
+  <visite date="2017-12-08">
+    <intervenant>
+      <nom>Fréchie</nom>
+      <prenom>Sarah</prenom>
+    </intervenant>
+    <acte>
+            Séance hebdomadaire de surveillance clinique infirmière et de prévention 
+            par séance d'une demi-heure.
+        </acte>
+  </visite>
+</patient>
