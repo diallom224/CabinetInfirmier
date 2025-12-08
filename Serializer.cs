@@ -11,8 +11,7 @@ public  static  class Serializer
     // Désérialiser : XML -> OBJETS
     public static CabinetSerializable LoadCabinet(string file)
     {
-        XmlSerializer serializer =
-            new XmlSerializer(typeof(CabinetSerializable), MedicalNS);
+        XmlSerializer serializer = new XmlSerializer(typeof(CabinetSerializable), MedicalNS);
 
         using FileStream fs = File.OpenRead(file);
         return (CabinetSerializable)serializer.Deserialize(fs);
@@ -24,8 +23,7 @@ public  static  class Serializer
         XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
         ns.Add("", MedicalNS);
 
-        XmlSerializer serializer =
-            new XmlSerializer(typeof(CabinetSerializable), MedicalNS);
+        XmlSerializer serializer = new XmlSerializer(typeof(CabinetSerializable), MedicalNS);
 
         using StreamWriter sw = new StreamWriter(file);
         serializer.Serialize(sw, cabinet, ns);
