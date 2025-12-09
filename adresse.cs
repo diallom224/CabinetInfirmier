@@ -44,6 +44,7 @@ public class Adresse
         get => codePostal;
         set
         {
+            /*fait une vérification sur une chaîne value avec une expression régulière*/
             if (!Regex.IsMatch(value, @"^\d{5}$"))
                 throw new ArgumentException("Le code postal doit être composé de 5 chiffres");
             codePostal = value;
