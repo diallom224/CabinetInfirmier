@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <cabinet xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical">
-  <nom>Cabinet MIAGE 2025</nom>
+  <nom>Cabinet test 2025</nom>
   <adresse>
     <etage>1</etage>
     <numero>25</numero>
