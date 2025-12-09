@@ -107,6 +107,7 @@
       <naissance>1942-12-30</naissance>
       <numeroSS>198082205545842</numeroSS>
       <adresse>
+        <numero />
         <rue>Les morets</rue>
         <codePostal>38112</codePostal>
         <ville>Méaudre</ville>

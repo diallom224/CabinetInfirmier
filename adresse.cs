@@ -12,7 +12,7 @@ public class Adresse
     [XmlElement("numero")]
     public string Numero
     {
-        get => numero;
+        get => numero??"";
         set
         {
             /* tryParse : methode qui transforme notre string en int pour verifier qu'il soit superieur ou egale a 0

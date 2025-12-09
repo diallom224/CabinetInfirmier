@@ -107,6 +107,7 @@
       <naissance>1942-12-30</naissance>
       <numeroSS>198082205545842</numeroSS>
       <adresse>
+        <numero />
         <rue>Les morets</rue>
         <codePostal>38112</codePostal>
         <ville>Méaudre</ville>
@@ -125,7 +126,7 @@
       <naissance>1990-05-12</naissance>
       <numeroSS>199055123456789</numeroSS>
       <adresse>
-        <numero>12</numero>
+        <numero>11</numero>
         <rue>Rue du Parc</rue>
         <codePostal>38000</codePostal>
         <ville>Grenoble</ville>

@@ -1,48 +1,51 @@
-using System;
+using System.Text.RegularExpressions;
 using System.Xml.Serialization;
-
-[XmlRoot("infirmier")]
+namespace Cabinet_Infirmier;
 public class Infirmier
 {
-    private string id;
-    [XmlAttribute("id")]
-    public string Id
-    {
-        get => id;
-        set
-        {
-            if (string.IsNullOrEmpty(value))
-                throw new ArgumentException("L'ID de l'infirmier ne peut pas être vide");
-            id = value;
-        }
-    }
-
     private string nom;
-    [XmlElement("nom")]
+    private string prenom;
+
+    [XmlAttribute("id")]
+    //init : car on le definit automatiquement l'id et une seule fois 
+    public string Id { get; init; }
+    
+    [XmlElement("nom")] 
     public string Nom
     {
-        get => nom;
+        //si le nom est null alors on mets ""
+        get => nom ?? "";
         set
         {
+            // IsNullOrWhiteSpace : return vrai si notre string est null ou vide
             if (string.IsNullOrEmpty(value))
-                throw new ArgumentException("Le nom ne peut pas être vide");
+                throw new ArgumentException("le nom ne peut pas etre null ou vide");
+            //Regex pour avoir que des lettres alphabetiques dans le nom qui commence (^) et finisse ($) par a-z ou A-Z avec au moin un (+) 
+            //if(!Regex.IsMatch(value, @"^[a-zA-Z]+$"))
+               // throw new ArgumentException("Le nom contient des caracteres invalides");
             nom = value;
+            
         }
     }
-
-    private string prenom;
+    
     [XmlElement("prenom")]
     public string Prenom
     {
-        get => prenom;
+        get=>prenom ?? "" ;
         set
         {
             if (string.IsNullOrEmpty(value))
-                throw new ArgumentException("Le prénom ne peut pas être vide");
+                throw new ArgumentException("le prenom ne peut pas etre null ou vide");
             prenom = value;
+            
         }
     }
 
     [XmlElement("photo")]
-    public string Photo { get; set; }
+    //init : car on le definit automatiquement et une seule fois 
+    public string Photo { get; init; }
+    
+    //constructeur vide pour le serialiseur
+    public Infirmier(){}
+    
 }
