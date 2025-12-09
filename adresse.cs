@@ -15,6 +15,9 @@ public class Adresse
         get => numero;
         set
         {
+            /* tryParse : methode qui transforme notre string en int pour verifier qu'il soit superieur ou egale a 0
+             le lien : https://learn.microsoft.com/fr-fr/dotnet/api/system.int32.tryparse?view=net-9.0
+             */
             if (!int.TryParse(value, out int n) || n <= 0)
                 throw new ArgumentException("Le numéro de rue doit être positif et non nul");
             numero = value;
