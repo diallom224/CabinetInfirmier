@@ -124,12 +124,37 @@ class Program
         Console.WriteLine("Nombre de patients : " + cab.Patients.Count);
 
          // Modif test
-        cab.Nom = "Cabinet MIAGE 2025";
+        cab.Nom = "Cabinet test 2025";
 
         // Sauvegarde
         Serializer.SaveCabinet(cab, "data/xml/cabinet_serialized.xml");
 
         Console.WriteLine("Fichier sérialisé : cabinet_serialized.xml");
+        
+        // Ajouter un patient test
+        var patient = new Patient
+        {
+            Nom = "maxence",
+            Prenom = "theron",
+            Sexe = "M",
+            Naissance = "1990-05-12",
+            NumeroSS = "199055123456789",
+            Adresse = new Adresse
+            {
+                Rue = "Rue du Parc",
+                Numero = "12",
+                CodePostal = "38000",
+                Ville = "Grenoble"
+            }
+        };
+        cab.Patients.Add(patient);
+        
+        Console.WriteLine("le nobre de patien dans le cabinet modifier  : "+ cab.Patients.Count);
+
+        // Sérialiser dans un fichier modifié
+        Serializer.SaveCabinet(cab, "data/xml/cabinet_modif.xml");
+        Console.WriteLine("Cabinet modifié sérialisé : cabinet_modif.xml");
+
 
 
         Console.WriteLine();
