@@ -4,11 +4,11 @@ using System;
 using System.IO;
 using System.Xml.Serialization;
 
-public  static  class Serializer
+public static class Serializer
 {
     private static readonly string MedicalNS = "http://www.univ-grenoble-alpes.fr/l3miage/medical";
 
-    // Désérialiser : XML -> OBJETS
+    // Désérialiser : XML -> OBJETS (Cabinet)
     public static CabinetSerializable LoadCabinet(string file)
     {
         XmlSerializer serializer = new XmlSerializer(typeof(CabinetSerializable), MedicalNS);
@@ -17,7 +17,7 @@ public  static  class Serializer
         return (CabinetSerializable)serializer.Deserialize(fs);
     }
 
-    // Sérialiser : OBJETS -> XML
+    // Sérialiser : OBJETS -> XML (Cabinet)
     public static void SaveCabinet(CabinetSerializable cabinet, string file)
     {
         XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
@@ -27,5 +27,39 @@ public  static  class Serializer
 
         using StreamWriter sw = new StreamWriter(file);
         serializer.Serialize(sw, cabinet, ns);
+    }
+
+    // Désérialiser : XML -> OBJETS (Liste Infirmiers)
+    public static Infirmiers LoadInfirmiers(string file)
+    {
+        XmlSerializer serializer = new XmlSerializer(typeof(Infirmiers), MedicalNS);
+
+        using FileStream fs = File.OpenRead(file);
+        return (Infirmiers)serializer.Deserialize(fs);
+    }
+
+    // Sérialiser : OBJETS -> XML (Liste Infirmiers)
+    public static void SaveInfirmiers(Infirmiers infirmiers, string file)
+    {
+        XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
+        ns.Add("", MedicalNS);
+
+        XmlSerializer serializer = new XmlSerializer(typeof(Infirmiers), MedicalNS);
+
+        using StreamWriter sw = new StreamWriter(file);
+        serializer.Serialize(sw, infirmiers, ns);
+    }
+
+    // Extraire les infirmiers d'un cabinet et créer un fichier infirmiers.xml
+    public static void ExtractInfirmiersCabinet(string cabinetFile, string infirmiersFile)
+    {
+        // Charger le cabinet
+        CabinetSerializable cabinet = LoadCabinet(cabinetFile);
+        
+        // Créer l'objet Infirmiers avec la liste du cabinet
+        Infirmiers infirmiers = new Infirmiers(cabinet.Infirmiers);
+        
+        // Sauvegarder dans un fichier séparé
+        SaveInfirmiers(infirmiers, infirmiersFile);
     }
 }

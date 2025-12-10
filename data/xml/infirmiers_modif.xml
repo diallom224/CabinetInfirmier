@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infirmiers xmlns="http://www.univ-grenoble-alpes.fr/l3miage/medical">
+  <infirmier id="001">
+    <nom>Fréchie</nom>
+    <prenom>Sarah</prenom>
+    <photo>sara.jpg</photo>
+  </infirmier>
+  <infirmier id="002">
+    <nom>Stické</nom>
+    <prenom>Sophie</prenom>
+    <photo>sophie.jpg</photo>
+  </infirmier>
+  <infirmier id="003">
+    <nom>Ochon-</nom>
+    <prenom>Paul</prenom>
+    <photo>paul.jpg</photo>
+  </infirmier>
+  <infirmier id="000">
+    <nom>Non assigné</nom>
+    <prenom>À assigner</prenom>
+    <photo>default.jpg</photo>
+  </infirmier>
+  <infirmier id="004">
+    <nom>Dupont</nom>
+    <prenom>Marie</prenom>
+    <photo>marie.jpg</photo>
+  </infirmier>
+</infirmiers>
