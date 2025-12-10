@@ -9,10 +9,10 @@ public class Infirmiers
     [XmlElement("infirmier")]
     public List<Infirmier> ListeInfirmiers { get; set; } = new();
 
-    // Constructeur vide pour le sérialiseur
+    //  Mon Constructeur vide pour le sérialiseur
     public Infirmiers() { }
 
-    // Constructeur avec une liste d'infirmiers
+    // Mon Constructeur avec une liste d'infirmiers
     public Infirmiers(List<Infirmier> infirmiers)
     {
         ListeInfirmiers = infirmiers;

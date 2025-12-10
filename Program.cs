@@ -119,7 +119,7 @@ class Program
         
         //------------------------------------- la partie serialisation ----------------------------------------------------------------------------------
 
-        CabinetSerializable cab = Serializer.LoadCabinet("data/xml/cabinet.xml");
+        CabinetSerializable cab = Serializer.ChargerCabinet("data/xml/cabinet.xml");
         Console.WriteLine("Cabinet chargé : " + cab.Nom);
         Console.WriteLine("Nombre de patients : " + cab.Patients.Count);
 
@@ -127,7 +127,7 @@ class Program
         cab.Nom = "Cabinet test 2025";
 
         // Sauvegarde
-        Serializer.SaveCabinet(cab, "data/xml/cabinet_serialized.xml");
+        Serializer.SauvegarderCabinet(cab, "data/xml/cabinet_serialiser.xml");
 
         Console.WriteLine("Fichier sérialisé : cabinet_serialized.xml");
         
@@ -152,10 +152,10 @@ class Program
         Console.WriteLine("le nobre de patien dans le cabinet modifier  : "+ cab.Patients.Count);
 
         // Sérialiser dans un fichier modifié
-        Serializer.SaveCabinet(cab, "data/xml/cabinet_modif.xml");
+        Serializer.SauvegarderCabinet(cab, "data/xml/cabinet_modif.xml");
         Console.WriteLine("Cabinet modifié sérialisé : cabinet_modif.xml");
 
-        // À ajouter dans la section Sérialisation de Programme.cs
+      
 
         Console.WriteLine();
         Console.WriteLine("--- Sérialisation de la liste d'infirmiers ---");
@@ -167,7 +167,7 @@ class Program
 
         // Option 2 : Charger la liste d'infirmiers depuis le fichier XML créé
         Console.WriteLine("\n2. Chargement de la liste d'infirmiers");
-        Infirmiers listeInfirmiers = Serializer.LoadInfirmiers("data/xml/infirmiers.xml");
+        Infirmiers listeInfirmiers = Serializer.ChargerInfirmiers("data/xml/infirmiers.xml");
         Console.WriteLine("Liste d'infirmiers chargée : " + listeInfirmiers.ListeInfirmiers.Count + " infirmier(s)");
 
         // Afficher les infirmiers chargés
@@ -178,7 +178,7 @@ class Program
 
         // 3. Sauvegarder la liste (test de sérialisation)
         Console.WriteLine("\n3. Test de sérialisation");
-        Serializer.SaveInfirmiers(listeInfirmiers, "data/xml/infirmiers_serialiser.xml");
+        Serializer.SauvegarderInfirmiers(listeInfirmiers, "data/xml/infirmiers_serialiser.xml");
         Console.WriteLine("Liste sérialisée dans : infirmiers_serialiser.xml");
 
         // 4. Modifier la liste (ajouter un infirmier)
@@ -195,12 +195,12 @@ class Program
         Console.WriteLine("Après ajout : " + listeInfirmiers.ListeInfirmiers.Count + " infirmier(s)");
 
         // 5. Sauvegarder la liste modifiée
-        Serializer.SaveInfirmiers(listeInfirmiers, "data/xml/infirmiers_modif.xml");
+        Serializer.SauvegarderInfirmiers(listeInfirmiers, "data/xml/infirmiers_modif.xml");
         Console.WriteLine("Liste modifiée sérialisée dans : infirmiers_modif.xml");
 
         // 6. Re-charger pour vérifier
         Console.WriteLine("\n5. Vérification de la désérialisation");
-        Infirmiers listeReload = Serializer.LoadInfirmiers("data/xml/infirmiers_modif.xml");
+        Infirmiers listeReload = Serializer.ChargerInfirmiers("data/xml/infirmiers_modif.xml");
         Console.WriteLine("Vérification après rechargement : " + listeReload.ListeInfirmiers.Count + " infirmier(s)");
 
         // Afficher tous les infirmiers rechargés

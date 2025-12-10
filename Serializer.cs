@@ -9,7 +9,7 @@ public static class Serializer
     private static readonly string MedicalNS = "http://www.univ-grenoble-alpes.fr/l3miage/medical";
 
     // Désérialiser : XML -> OBJETS (Cabinet)
-    public static CabinetSerializable LoadCabinet(string file)
+    public static CabinetSerializable ChargerCabinet(string file)
     {
         XmlSerializer serializer = new XmlSerializer(typeof(CabinetSerializable), MedicalNS);
 
@@ -18,7 +18,7 @@ public static class Serializer
     }
 
     // Sérialiser : OBJETS -> XML (Cabinet)
-    public static void SaveCabinet(CabinetSerializable cabinet, string file)
+    public static void SauvegarderCabinet(CabinetSerializable cabinet, string file)
     {
         XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
         ns.Add("", MedicalNS);
@@ -30,7 +30,7 @@ public static class Serializer
     }
 
     // Désérialiser : XML -> OBJETS (Liste Infirmiers)
-    public static Infirmiers LoadInfirmiers(string file)
+    public static Infirmiers ChargerInfirmiers(string file)
     {
         XmlSerializer serializer = new XmlSerializer(typeof(Infirmiers), MedicalNS);
 
@@ -39,7 +39,7 @@ public static class Serializer
     }
 
     // Sérialiser : OBJETS -> XML (Liste Infirmiers)
-    public static void SaveInfirmiers(Infirmiers infirmiers, string file)
+    public static void SauvegarderInfirmiers(Infirmiers infirmiers, string file)
     {
         XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
         ns.Add("", MedicalNS);
@@ -54,12 +54,12 @@ public static class Serializer
     public static void ExtractInfirmiersCabinet(string cabinetFile, string infirmiersFile)
     {
         // Charger le cabinet
-        CabinetSerializable cabinet = LoadCabinet(cabinetFile);
+        CabinetSerializable cabinet = ChargerCabinet(cabinetFile);
         
         // Créer l'objet Infirmiers avec la liste du cabinet
         Infirmiers infirmiers = new Infirmiers(cabinet.Infirmiers);
         
         // Sauvegarder dans un fichier séparé
-        SaveInfirmiers(infirmiers, infirmiersFile);
+        SauvegarderInfirmiers(infirmiers, infirmiersFile);
     }
 }
